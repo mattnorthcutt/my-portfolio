@@ -1,16 +1,25 @@
-# React + Vite
+# Matthew Northcutt · Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A static React and TypeScript portfolio with a home page and two case studies. Vite builds one HTML file for each page. Shared navigation and project asset URLs use the configured GitHub Pages base, `/my-portfolio/`.
 
-Currently, two official plugins are available:
+## Develop and verify
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 24 and npm.
 
-## React Compiler
+```sh
+npm ci
+npm run dev
+npm run typecheck
+npm run lint
+npm run build
+npx playwright install chromium
+npm test
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the development or preview URL under `/my-portfolio/`. Playwright runs against the built site in desktop and mobile Chromium and checks direct navigation, refreshes, base-aware assets, accessibility, and keyboard navigation.
 
-## Expanding the ESLint configuration
+## Release
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Select GitHub Actions as the Pages source. The Portfolio workflow runs checks on pull requests and main. Dispatch it from main to deploy after verifying content. The deployment only runs after checks pass.
+
+The project screenshots come from the DIY Project Planner release material and the tracked MealMate gallery. The public résumé is tracked in [issue #5](https://github.com/mattnorthcutt/my-portfolio/issues/5).
